@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wlw是傻波依吗？</title>
+    <!-- 添加网页图标 -->
+    <link rel="icon" href="https://free.picui.cn/free/2025/07/31/688ac08fa80e6.ico" type="image/x-icon">
+    <style>
+        body {
+            background-color: #f1d5da;
+            /* 浅粉色 */
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 90%;
+            /* 适应手机屏幕宽度 */
+            max-width: 500px;
+            /* 最大宽度限制 */
+        }
+
+        #mainImage {
+            width: 100%;
+            /* 图片宽度自适应容器 */
+            max-width: 200px;
+            /* 最大宽度限制 */
+            transition: all 0.3s ease;
+        }
+
+        h1 {
+            font-size: 5vw;
+            /* 字体大小根据视口宽度变化 */
+            color: #68495b;
+            margin: 20px 0;
+            /* 增加上下间距 */
+            transition: all 0.3s ease;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        button {
+            font-size: 4vw;
+            /* 字体大小根据视口宽度变化 */
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+            transition: all 0.3s ease;
+        }
+
+        #yes {
+            background-color: #d4818e;
+            /* 粉色 */
+            color: white;
+        }
+
+        #no {
+            background-color: #6784b1;
+            /* 蓝色 */
+            color: white;
+            position: relative;
+        }
+
+        .yes-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #ffdae0;
+            /* 粉色 */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .yes-text {
+            font-size: 7vw;
+            /* 字体大小根据视口宽度变化 */
+            color: #d4818e;
+            margin-bottom: 30px;
+            animation: pulse 1s infinite;
+        }
+
+        .yes-image {
+            width: 50%;
+            /* 图片宽度自适应容器 */
+            max-width: 300px;
+            /* 最大宽度限制 */
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* 电脑端样式优化 */
+        @media (min-width: 768px) {
+            body {
+                display: block;
+            }
+
+            .container {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: auto;
+                max-width: none;
+            }
+
+            #mainImage {
+                width: 200px;
+                /* 固定图片宽度 */
+            }
+
+            h1 {
+                font-size: 28px;
+                /* 固定字体大小 */
+                margin: 20px 0;
+            }
+
+            button {
+                font-size: 18px;
+                /* 固定字体大小 */
+            }
+
+            .yes-text {
+                font-size: 36px;
+                /* 固定字体大小 */
+            }
+
+            .yes-image {
+                width: 300px;
+                /* 固定图片宽度 */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- 使用图床链接 -->
+        <img id="mainImage" src="https://free.picui.cn/free/2025/07/31/688abab7d5e29.png" alt="爱心">
+        <h1 id="question">wlw是傻波一吗</h1>
+        <div class="buttons">
+            <button id="yes">是</button>
+            <button id="no">不是</button>
+        </div>
+    </div>
+
+    <script>
+        let yesButton = document.getElementById("yes");
+        let noButton = document.getElementById("no");
+        let questionText = document.getElementById("question");
+        let mainImage = document.getElementById("mainImage");
+
+        let clickCount = 0;  // 记录点击 No 的次数
+
+        // No 按钮的文字变化
+        const noTexts = [
+            "？你疯了？",
+            "再想想",
+            "你认真的？",
+            "错了重新选",
+            "选这个wlw依旧是傻波一"
+        ];
+
+        // No 按钮点击事件
+        noButton.addEventListener("click", function () {
+            clickCount++;
+
+            // 让 Yes 变大，每次放大 1.2 倍
+            let yesSize = 1 + (clickCount * 1.2);
+            yesButton.style.transform = `scale(${yesSize})`;
+            
+            // 增加按钮间距防止重叠
+            yesButton.style.marginRight = (10 + clickCount * 10) + "px";
+
+            // 挤压 No 按钮，每次右移 50px
+            let noOffset = clickCount * 50;
+            noButton.style.transform = `translateX(${noOffset}px)`;
+
+            // 让图片和文字往上移动
+            let moveUp = clickCount * 25; // 每次上移 25px
+            mainImage.style.transform = `translateY(-${moveUp}px)`;
+            questionText.style.transform = `translateY(-${moveUp}px)`;
+
+            // No 文案变化（前 5 次变化）
+            if (clickCount <= 5) {
+                noButton.innerText = noTexts[clickCount - 1];
+            }
+
+            // 图片变化（使用图床链接）
+            if (clickCount === 1) mainImage.src = "https://free.picui.cn/free/2025/07/31/688abab9eedd9.png"; // 震惊
+            if (clickCount === 2) mainImage.src = "https://free.picui.cn/free/2025/07/31/688abab7b7abf.png"; // 思考
+            if (clickCount === 3) mainImage.src = "https://free.picui.cn/free/2025/07/31/688abab8171d8.png"; // 生气
+            if (clickCount === 4) mainImage.src = "https://free.picui.cn/free/2025/07/31/688abab80cb72.png"; // 哭
+            if (clickCount >= 5) mainImage.src = "https://free.picui.cn/free/2025/07/31/688abab80cb72.png"; // 之后一直是哭
+        });
+
+        // Yes 按钮点击后，进入表白成功页面
+        yesButton.addEventListener("click", function () {
+            document.body.innerHTML = `
+                <div class="yes-screen">
+                    <h1 class="yes-text">!!选对了!!真棒!! ( >᎑<)♡︎ᐝ</h1>
+                    <!-- 使用图床链接 -->
+                    <img src="https://free.picui.cn/free/2025/07/31/688abab823a3a.png" alt="拥抱" class="yes-image">   
+                </div>
+            `;
+        });
+    </script>
+</body>
+
+</html>
